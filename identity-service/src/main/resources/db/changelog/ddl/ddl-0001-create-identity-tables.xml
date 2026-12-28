@@ -1,0 +1,319 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+  xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="
+            http://www.liquibase.org/xml/ns/dbchangelog
+            http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+  <!-- ============================================== -->
+  <!-- 1. USERS TABLE ("user" is reserved in Postgres) -->
+  <!-- ============================================== -->
+  <changeSet id="identity-00001-create-users-table" author="kietnt">
+    <preConditions onFail="MARK_RAN" onError="HALT">
+      <not>
+        <tableExists tableName="users"/>
+      </not>
+    </preConditions>
+
+    <createTable tableName="users">
+      <column name="id" type="BIGINT" autoIncrement="true">
+        <constraints primaryKey="true" nullable="false"/>
+      </column>
+      <column name="username" type="VARCHAR(50)">
+        <constraints nullable="false"/>
+      </column>
+      <column name="email" type="VARCHAR(255)">
+        <constraints nullable="false"/>
+      </column>
+      <column name="password" type="VARCHAR(255)">
+        <constraints nullable="false"/>
+      </column>
+      <column name="firstname" type="VARCHAR(50)"/>
+      <column name="lastname" type="VARCHAR(50)"/>
+      <column name="phone_number" type="VARCHAR(15)"/>
+      <column name="status" type="VARCHAR(20)">
+        <constraints nullable="false"/>
+      </column>
+      <column name="created_at" type="TIMESTAMP WITH TIME ZONE">
+        <constraints nullable="false"/>
+      </column>
+      <column name="updated_at" type="TIMESTAMP WITH TIME ZONE">
+        <constraints nullable="false"/>
+      </column>
+      <column name="created_by" type="BIGINT">
+        <constraints nullable="false"/>
+      </column>
+      <column name="updated_by" type="BIGINT">
+        <constraints nullable="false"/>
+      </column>
+    </createTable>
+  </changeSet>
+
+
+  <!-- ============================================== -->
+  <!-- 2. ROLE TABLE                                  -->
+  <!-- ============================================== -->
+  <changeSet id="identity-00002-create-role-table" author="kietnt">
+    <preConditions onFail="MARK_RAN" onError="HALT">
+      <not>
+        <tableExists tableName="role"/>
+      </not>
+    </preConditions>
+
+    <createTable tableName="role">
+      <column name="id" type="BIGINT" autoIncrement="true">
+        <constraints primaryKey="true" nullable="false"/>
+      </column>
+      <column name="role_name" type="VARCHAR(50)">
+        <constraints nullable="false"/>
+      </column>
+      <column name="description" type="VARCHAR(255)">
+        <constraints nullable="false"/>
+      </column>
+      <column name="created_at" type="TIMESTAMP WITH TIME ZONE">
+        <constraints nullable="false"/>
+      </column>
+      <column name="updated_at" type="TIMESTAMP WITH TIME ZONE">
+        <constraints nullable="false"/>
+      </column>
+      <column name="created_by" type="BIGINT">
+        <constraints nullable="false"/>
+      </column>
+      <column name="updated_by" type="BIGINT">
+        <constraints nullable="false"/>
+      </column>
+    </createTable>
+  </changeSet>
+
+
+  <!-- ============================================== -->
+  <!-- 3. USER_ROLE TABLE                             -->
+  <!-- ============================================== -->
+  <changeSet id="identity-00003-create-user-role-table" author="kietnt">
+    <preConditions onFail="MARK_RAN" onError="HALT">
+      <not>
+        <tableExists tableName="user_role"/>
+      </not>
+    </preConditions>
+
+    <createTable tableName="user_role">
+      <column name="id" type="BIGINT" autoIncrement="true">
+        <constraints primaryKey="true" nullable="false"/>
+      </column>
+      <column name="user_id" type="BIGINT">
+        <constraints nullable="false"/>
+      </column>
+      <column name="role_id" type="BIGINT">
+        <constraints nullable="false"/>
+      </column>
+      <column name="created_at" type="TIMESTAMP WITH TIME ZONE">
+        <constraints nullable="false"/>
+      </column>
+      <column name="updated_at" type="TIMESTAMP WITH TIME ZONE">
+        <constraints nullable="false"/>
+      </column>
+      <column name="created_by" type="BIGINT">
+        <constraints nullable="false"/>
+      </column>
+      <column name="updated_by" type="BIGINT">
+        <constraints nullable="false"/>
+      </column>
+    </createTable>
+  </changeSet>
+
+
+  <!-- ============================================== -->
+  <!-- 4. USER_VERIFICATION TABLE                     -->
+  <!-- ============================================== -->
+  <changeSet id="identity-00004-create-user-verification-table" author="kietnt">
+    <preConditions onFail="MARK_RAN" onError="HALT">
+      <not>
+        <tableExists tableName="user_verification"/>
+      </not>
+    </preConditions>
+
+    <createTable tableName="user_verification">
+      <column name="id" type="BIGINT" autoIncrement="true">
+        <constraints primaryKey="true" nullable="false"/>
+      </column>
+      <column name="verification_code" type="VARCHAR(50)">
+        <constraints nullable="false"/>
+      </column>
+      <column name="expired_at" type="TIMESTAMP WITH TIME ZONE">
+        <constraints nullable="false"/>
+      </column>
+      <column name="channel" type="VARCHAR(20)">
+        <constraints nullable="false"/>
+      </column>
+      <!-- null until the user completes verification -->
+      <column name="verified_at" type="TIMESTAMP WITH TIME ZONE"/>
+      <column name="receiver" type="VARCHAR(255)">
+        <constraints nullable="false"/>
+      </column>
+      <column name="user_id" type="BIGINT">
+        <constraints nullable="false"/>
+      </column>
+      <column name="created_at" type="TIMESTAMP WITH TIME ZONE">
+        <constraints nullable="false"/>
+      </column>
+      <column name="updated_at" type="TIMESTAMP WITH TIME ZONE">
+        <constraints nullable="false"/>
+      </column>
+      <column name="created_by" type="BIGINT">
+        <constraints nullable="false"/>
+      </column>
+      <column name="updated_by" type="BIGINT">
+        <constraints nullable="false"/>
+      </column>
+    </createTable>
+  </changeSet>
+
+
+  <!-- ============================================== -->
+  <!-- 5. USER_PROFILE TABLE                          -->
+  <!-- ============================================== -->
+  <changeSet id="identity-00005-create-user-profile-table" author="kietnt">
+    <preConditions onFail="MARK_RAN" onError="HALT">
+      <not>
+        <tableExists tableName="user_profile"/>
+      </not>
+    </preConditions>
+
+    <createTable tableName="user_profile">
+      <column name="id" type="BIGINT" autoIncrement="true">
+        <constraints primaryKey="true" nullable="false"/>
+      </column>
+      <column name="birthday" type="DATE">
+        <constraints nullable="false"/>
+      </column>
+      <column name="gender" type="VARCHAR(10)">
+        <constraints nullable="false"/>
+      </column>
+      <column name="address" type="VARCHAR(255)">
+        <constraints nullable="false"/>
+      </column>
+      <column name="bio" type="VARCHAR(255)">
+        <constraints nullable="false"/>
+      </column>
+      <column name="avatar" type="VARCHAR(255)">
+        <constraints nullable="false"/>
+      </column>
+      <column name="company" type="VARCHAR(255)">
+        <constraints nullable="false"/>
+      </column>
+      <column name="year_of_experience" type="SMALLINT">
+        <constraints nullable="false"/>
+      </column>
+      <column name="education_level" type="SMALLINT">
+        <constraints nullable="false"/>
+      </column>
+      <column name="linkedin" type="VARCHAR(255)">
+        <constraints nullable="false"/>
+      </column>
+      <column name="facebook" type="VARCHAR(255)">
+        <constraints nullable="false"/>
+      </column>
+      <column name="personal_website" type="VARCHAR(255)">
+        <constraints nullable="false"/>
+      </column>
+      <column name="user_id" type="BIGINT">
+        <constraints nullable="false"/>
+      </column>
+      <column name="created_at" type="TIMESTAMP WITH TIME ZONE">
+        <constraints nullable="false"/>
+      </column>
+      <column name="updated_at" type="TIMESTAMP WITH TIME ZONE">
+        <constraints nullable="false"/>
+      </column>
+      <column name="created_by" type="BIGINT">
+        <constraints nullable="false"/>
+      </column>
+      <column name="updated_by" type="BIGINT">
+        <constraints nullable="false"/>
+      </column>
+    </createTable>
+  </changeSet>
+
+
+  <!-- ============================================== -->
+  <!-- 6. USER_SKILL TABLE                            -->
+  <!-- ============================================== -->
+  <changeSet id="identity-00006-create-user-skill-table" author="kietnt">
+    <preConditions onFail="MARK_RAN" onError="HALT">
+      <not>
+        <tableExists tableName="user_skill"/>
+      </not>
+    </preConditions>
+
+    <createTable tableName="user_skill">
+      <column name="id" type="BIGINT" autoIncrement="true">
+        <constraints primaryKey="true" nullable="false"/>
+      </column>
+      <column name="skill_name" type="VARCHAR(255)">
+        <constraints nullable="false"/>
+      </column>
+      <column name="proficiency_level" type="SMALLINT">
+        <constraints nullable="false"/>
+      </column>
+      <column name="year_of_experience" type="SMALLINT">
+        <constraints nullable="false"/>
+      </column>
+      <column name="profile_id" type="BIGINT">
+        <constraints nullable="false"/>
+      </column>
+      <column name="created_at" type="TIMESTAMP WITH TIME ZONE">
+        <constraints nullable="false"/>
+      </column>
+      <column name="updated_at" type="TIMESTAMP WITH TIME ZONE">
+        <constraints nullable="false"/>
+      </column>
+      <column name="created_by" type="BIGINT">
+        <constraints nullable="false"/>
+      </column>
+      <column name="updated_by" type="BIGINT">
+        <constraints nullable="false"/>
+      </column>
+    </createTable>
+  </changeSet>
+
+
+  <!-- ============================================== -->
+  <!-- 7. USER_INTEREST TABLE                         -->
+  <!-- ============================================== -->
+  <changeSet id="identity-00007-create-user-interest-table" author="kietnt">
+    <preConditions onFail="MARK_RAN" onError="HALT">
+      <not>
+        <tableExists tableName="user_interest"/>
+      </not>
+    </preConditions>
+
+    <createTable tableName="user_interest">
+      <column name="id" type="BIGINT" autoIncrement="true">
+        <constraints primaryKey="true" nullable="false"/>
+      </column>
+      <column name="interest_name" type="VARCHAR(255)">
+        <constraints nullable="false"/>
+      </column>
+      <column name="interest_level" type="SMALLINT">
+        <constraints nullable="false"/>
+      </column>
+      <column name="profile_id" type="BIGINT">
+        <constraints nullable="false"/>
+      </column>
+      <column name="created_at" type="TIMESTAMP WITH TIME ZONE">
+        <constraints nullable="false"/>
+      </column>
+      <column name="updated_at" type="TIMESTAMP WITH TIME ZONE">
+        <constraints nullable="false"/>
+      </column>
+      <column name="created_by" type="BIGINT">
+        <constraints nullable="false"/>
+      </column>
+      <column name="updated_by" type="BIGINT">
+        <constraints nullable="false"/>
+      </column>
+    </createTable>
+  </changeSet>
+
+</databaseChangeLog>

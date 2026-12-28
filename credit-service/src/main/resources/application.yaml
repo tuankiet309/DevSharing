@@ -1,0 +1,17 @@
+spring:
+  application:
+    name: credit-service
+  security:
+    oauth2:
+      resource-server:
+        jwt:
+          issuer-uri: http://localhost:8001
+  config:
+    import: "configserver:"
+  cloud:
+    config:
+      uri: http://localhost:6969
+
+server:
+  port: 8002
+

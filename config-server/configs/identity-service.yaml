@@ -1,0 +1,11 @@
+spring:
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+
+internal:
+  notification-service:
+    credentials:
+      username: ${INTERNAL_NOTIFICATION_SERVICE_CREDENTIALS_USER}
+      password: ${INTERNAL_NOTIFICATION_SERVICE_CREDENTIALS_PASSWORD}

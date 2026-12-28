@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+  xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="
+            http://www.liquibase.org/xml/ns/dbchangelog
+            http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+  <!-- Development client used by the Swagger UIs; its secret is "secret", checked by the {noop} encoder -->
+  <changeSet id="identity-00017-insert-oidc-client" author="kietnt">
+    <insert tableName="oauth2_clients">
+      <column name="client_id" value="oidc-client"/>
+      <column name="client_secret" value="{noop}secret"/>
+      <column name="client_name" value="OIDC Client"/>
+      <column name="description" value="Development client for the Swagger UIs"/>
+      <column name="require_authorization_consent" valueBoolean="true"/>
+      <column name="require_proof_key" valueBoolean="true"/>
+      <column name="is_active" valueBoolean="true"/>
+      <column name="created_by" valueNumeric="0"/>
+    </insert>
+
+    <insert tableName="oauth2_client_auth_methods">
+      <column name="client_id" valueComputed="(SELECT id FROM oauth2_clients WHERE client_id = 'oidc-client')"/>
+      <column name="auth_method" value="client_secret_basic"/>
+    </insert>
+
+    <insert tableName="oauth2_client_grant_types">
+      <column name="client_id" valueComputed="(SELECT id FROM oauth2_clients WHERE client_id = 'oidc-client')"/>
+      <column name="grant_type" value="authorization_code"/>
+    </insert>
+    <insert tableName="oauth2_client_grant_types">
+      <column name="client_id" valueComputed="(SELECT id FROM oauth2_clients WHERE client_id = 'oidc-client')"/>
+      <column name="grant_type" value="refresh_token"/>
+    </insert>
+
+    <insert tableName="oauth2_client_redirect_uris">
+      <column name="client_id" valueComputed="(SELECT id FROM oauth2_clients WHERE client_id = 'oidc-client')"/>
+      <column name="redirect_uri" value="http://127.0.0.1:8080/login/oauth2/code/oidc-client"/>
+    </insert>
+    <insert tableName="oauth2_client_redirect_uris">
+      <column name="client_id" valueComputed="(SELECT id FROM oauth2_clients WHERE client_id = 'oidc-client')"/>
+      <column name="redirect_uri" value="http://localhost:8002/swagger-ui/oauth2-redirect.html"/>
+    </insert>
+    <insert tableName="oauth2_client_redirect_uris">
+      <column name="client_id" valueComputed="(SELECT id FROM oauth2_clients WHERE client_id = 'oidc-client')"/>
+      <column name="redirect_uri" value="http://localhost:8080/swagger-ui/oauth2-redirect.html"/>
+    </insert>
+
+    <insert tableName="oauth2_client_scopes">
+      <column name="client_id" valueComputed="(SELECT id FROM oauth2_clients WHERE client_id = 'oidc-client')"/>
+      <column name="scope" value="openid"/>
+    </insert>
+    <insert tableName="oauth2_client_scopes">
+      <column name="client_id" valueComputed="(SELECT id FROM oauth2_clients WHERE client_id = 'oidc-client')"/>
+      <column name="scope" value="profile"/>
+    </insert>
+
+    <rollback>
+      <delete tableName="oauth2_client_scopes">
+        <where>client_id = (SELECT id FROM oauth2_clients WHERE client_id = 'oidc-client')</where>
+      </delete>
+      <delete tableName="oauth2_client_redirect_uris">
+        <where>client_id = (SELECT id FROM oauth2_clients WHERE client_id = 'oidc-client')</where>
+      </delete>
+      <delete tableName="oauth2_client_grant_types">
+        <where>client_id = (SELECT id FROM oauth2_clients WHERE client_id = 'oidc-client')</where>
+      </delete>
+      <delete tableName="oauth2_client_auth_methods">
+        <where>client_id = (SELECT id FROM oauth2_clients WHERE client_id = 'oidc-client')</where>
+      </delete>
+      <delete tableName="oauth2_clients">
+        <where>client_id = 'oidc-client'</where>
+      </delete>
+    </rollback>
+  </changeSet>
+
+</databaseChangeLog>

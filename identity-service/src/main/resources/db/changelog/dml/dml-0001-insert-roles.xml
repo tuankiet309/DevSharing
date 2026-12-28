@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+  xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="
+            http://www.liquibase.org/xml/ns/dbchangelog
+            http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+  <!-- role_name values must match the RoleName enum constants -->
+  <changeSet id="identity-00016-insert-roles" author="kietnt">
+    <insert tableName="role">
+      <column name="role_name" value="CONSUMER"/>
+      <column name="description" value="Reads and interacts with shared content"/>
+      <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+      <column name="updated_at" valueComputed="CURRENT_TIMESTAMP"/>
+      <column name="created_by" valueNumeric="0"/>
+      <column name="updated_by" valueNumeric="0"/>
+    </insert>
+    <insert tableName="role">
+      <column name="role_name" value="CREATOR"/>
+      <column name="description" value="Publishes and manages their own content"/>
+      <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+      <column name="updated_at" valueComputed="CURRENT_TIMESTAMP"/>
+      <column name="created_by" valueNumeric="0"/>
+      <column name="updated_by" valueNumeric="0"/>
+    </insert>
+    <insert tableName="role">
+      <column name="role_name" value="MODERATOR"/>
+      <column name="description" value="Reviews and moderates content from other users"/>
+      <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+      <column name="updated_at" valueComputed="CURRENT_TIMESTAMP"/>
+      <column name="created_by" valueNumeric="0"/>
+      <column name="updated_by" valueNumeric="0"/>
+    </insert>
+    <insert tableName="role">
+      <column name="role_name" value="ADMIN"/>
+      <column name="description" value="Full administrative access to the platform"/>
+      <column name="created_at" valueComputed="CURRENT_TIMESTAMP"/>
+      <column name="updated_at" valueComputed="CURRENT_TIMESTAMP"/>
+      <column name="created_by" valueNumeric="0"/>
+      <column name="updated_by" valueNumeric="0"/>
+    </insert>
+
+    <rollback>
+      <delete tableName="role">
+        <where>role_name IN ('CONSUMER', 'CREATOR', 'MODERATOR', 'ADMIN')</where>
+      </delete>
+    </rollback>
+  </changeSet>
+
+</databaseChangeLog>

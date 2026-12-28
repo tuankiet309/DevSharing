@@ -1,0 +1,35 @@
+spring:
+  application:
+    name: identity-service
+  config:
+    import: "configserver:"
+  cloud:
+    config:
+      uri: http://localhost:6969
+  liquibase:
+    change-log: classpath:db/changelog/db.changelog-master.xml
+    enabled: true
+  jpa:
+    properties:
+      hibernate.jdbc.time_zone: UTC
+
+
+jwt:
+  private-key-location: ${JWT_PRIVATE_KEY_LOCATION:file:keys/private_key.pem}
+  public-key-location: ${JWT_PUBLIC_KEY_LOCATION:file:keys/public_key.pem}
+
+server:
+  port: 8001
+
+logging:
+  level:
+    org:
+      springframework:
+        security: TRACE
+    com:
+      dev:
+        sharing:
+          identityservice:
+            client: DEBUG
+
+

@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<databaseChangeLog
+  xmlns="http://www.liquibase.org/xml/ns/dbchangelog"
+  xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+  xsi:schemaLocation="
+            http://www.liquibase.org/xml/ns/dbchangelog
+            http://www.liquibase.org/xml/ns/dbchangelog/dbchangelog-latest.xsd">
+
+  <changeSet id="identity-00013-add-identity-foreign-keys" author="kietnt">
+    <addForeignKeyConstraint
+      baseTableName="user_role"
+      baseColumnNames="user_id"
+      constraintName="user_role_user_id_foreign"
+      referencedTableName="users"
+      referencedColumnNames="id"/>
+
+    <addForeignKeyConstraint
+      baseTableName="user_role"
+      baseColumnNames="role_id"
+      constraintName="user_role_role_id_foreign"
+      referencedTableName="role"
+      referencedColumnNames="id"/>
+
+    <addForeignKeyConstraint
+      baseTableName="user_verification"
+      baseColumnNames="user_id"
+      constraintName="user_verification_user_id_foreign"
+      referencedTableName="users"
+      referencedColumnNames="id"/>
+
+    <addForeignKeyConstraint
+      baseTableName="user_profile"
+      baseColumnNames="user_id"
+      constraintName="user_profile_user_id_foreign"
+      referencedTableName="users"
+      referencedColumnNames="id"/>
+
+    <addForeignKeyConstraint
+      baseTableName="user_skill"
+      baseColumnNames="profile_id"
+      constraintName="user_skill_profile_id_foreign"
+      referencedTableName="user_profile"
+      referencedColumnNames="id"/>
+
+    <addForeignKeyConstraint
+      baseTableName="user_interest"
+      baseColumnNames="profile_id"
+      constraintName="user_interest_profile_id_foreign"
+      referencedTableName="user_profile"
+      referencedColumnNames="id"/>
+  </changeSet>
+
+  <changeSet id="identity-00014-add-oauth2-client-foreign-keys" author="kietnt">
+    <addForeignKeyConstraint
+      baseTableName="oauth2_client_auth_methods"
+      baseColumnNames="client_id"
+      constraintName="oauth2_client_auth_methods_client_id_foreign"
+      referencedTableName="oauth2_clients"
+      referencedColumnNames="id"/>
+
+    <addForeignKeyConstraint
+      baseTableName="oauth2_client_grant_types"
+      baseColumnNames="client_id"
+      constraintName="oauth2_client_grant_types_client_id_foreign"
+      referencedTableName="oauth2_clients"
+      referencedColumnNames="id"/>
+
+    <addForeignKeyConstraint
+      baseTableName="oauth2_client_redirect_uris"
+      baseColumnNames="client_id"
+      constraintName="oauth2_client_redirect_uris_client_id_foreign"
+      referencedTableName="oauth2_clients"
+      referencedColumnNames="id"/>
+
+    <addForeignKeyConstraint
+      baseTableName="oauth2_client_scopes"
+      baseColumnNames="client_id"
+      constraintName="oauth2_client_scopes_client_id_foreign"
+      referencedTableName="oauth2_clients"
+      referencedColumnNames="id"/>
+  </changeSet>
+
+  <changeSet id="identity-00015-add-role-name-unique" author="kietnt">
+    <addUniqueConstraint
+      tableName="role"
+      columnNames="role_name"
+      constraintName="role_role_name_unique"/>
+  </changeSet>
+
+</databaseChangeLog>

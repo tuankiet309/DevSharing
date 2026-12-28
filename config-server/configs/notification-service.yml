@@ -1,0 +1,4 @@
+basic:
+  credentials:
+    username: ${BASIC_CREDENTIALS_USER}
+    password: ${BASIC_CREDENTIAL_PASSWORD}

@@ -1,0 +1,21 @@
+spring:
+  jpa:
+    properties:
+      hibernate:
+        jdbc:
+          time_zone: UTC
+  application:
+    name: config-server
+  profiles:
+    include: native
+  cloud:
+    config:
+      server:
+        native:
+          search-locations: file:/D:\Learning Path\Micro\DevSharing\config-server\configs
+
+
+
+server:
+  port: 6969
+
